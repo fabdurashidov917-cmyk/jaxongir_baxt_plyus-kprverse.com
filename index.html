@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jahongir Baxt Plyus | MChJ</title>
+    <meta name="description" content="Jahongir Baxt Plyus MChJ — Biznesingiz uchun ishonchli hamkor. Zamonaviy yechimlar, professional xizmatlar.">
+    <style>
+        :root {
+            --bg: #06060e;
+            --bg-card: rgba(18, 18, 35, 0.6);
+            --gold: #d4a853;
+            --gold-light: #f0d078;
+            --gold-gradient: linear-gradient(135deg, #d4a853, #f0d078, #c9963c);
+            --accent: #6c5ce7;
+            --accent2: #00cec9;
+            --text: #e8e8f0;
+            --text-dim: #9898b0;
+            --border: rgba(255, 255, 255, 0.08);
+            --glow-gold: 0 0 60px rgba(212, 168, 83, 0.3);
+            --glow-accent: 0 0 60px rgba(108, 92, 231, 0.3);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --transition: cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #d4a85330 transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #d4a853, #c9963c);
+            border-radius: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            cursor: default;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============ CANVAS PARTICLES ============ */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ============ CUSTOM CURSOR ============ */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: #f0d078;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+        }
+        .cursor-ring {
+            width: 36px;
+            height: 36px;
+            border: 2px solid #d4a85388;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99998;
+            transition: all 0.15s ease;
+        }
+
+        /* ============ LOADING SCREEN ============ */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #06060e;
+            z-index: 100000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader-logo {
+            font-size: 2.4rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: loaderPulse 1.2s ease-in-out infinite;
+            text-transform: uppercase;
+        }
+        .loader-bar-track {
+            width: 180px;
+            height: 3px;
+            background: #ffffff15;
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        .loader-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--gold-gradient);
+            border-radius: 10px;
+            animation: loaderBar 1.4s ease-in-out forwards;
+        }
+        @keyframes loaderPulse {
+            0%,
+            100% {
+                opacity: 0.4;
+                transform: scale(0.96);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.04);
+            }
+        }
+        @keyframes loaderBar {
+            0% {
+                width: 0%;
+            }
+            40% {
+                width: 60%;
+            }
+            80% {
+                width: 90%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+
+        /* ============ NAVIGATION ============ */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: var(--bg-card);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--border);
+            border-radius: 60px;
+            padding: 10px 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.4s var(--transition);
+        }
+        nav.scrolled {
+            top: 8px;
+            background: rgba(12, 12, 28, 0.85);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-dim);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: all 0.3s var(--transition);
+            position: relative;
+            white-space: nowrap;
+        }
+        nav a:hover,
+        nav a.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 30%;
+            width: 40%;
+            height: 2px;
+            background: var(--gold-gradient);
+            border-radius: 2px;
+        }
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding: 10px 16px;
+            margin-right: 4px;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.6rem;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 50%;
+        }
+
+        /* ============ MAIN CONTAINER ============ */
+        main {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ ORB DECORATIONS ============ */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+            animation: orbFloat 12s ease-in-out infinite;
+        }
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #6c5ce755, transparent);
+            top: -15%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #d4a85340, transparent);
+            bottom: -10%;
+            right: -8%;
+            animation-delay: -5s;
+        }
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #00cec940, transparent);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -8s;
+        }
+        @keyframes orbFloat {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(60px, -50px) scale(1.2);
+            }
+            50% {
+                transform: translate(-30px, 40px) scale(0.85);
+            }
+            75% {
+                transform: translate(-50px, -30px) scale(1.1);
+            }
+        }
+
+        /* ============ SECTIONS ============ */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .section-inner {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* ============ HERO ============ */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 8px 22px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease forwards;
+            opacity: 0;
+        }
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #0f0;
+            box-shadow: 0 0 12px #0f0;
+            animation: dotPulse 2s infinite;
+        }
+        @keyframes dotPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 8px #0f0;
+            }
+            50% {
+                box-shadow: 0 0 24px #0f0, 0 0 40px #0f066;
+            }
+        }
+        .hero-title {
+            font-size: clamp(2.8rem, 7vw, 6rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease 0.15s forwards;
+            opacity: 0;
+        }
+        .hero-title .gold {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+        .hero-title .glow-text {
+            text-shadow: 0 0 80px rgba(212, 168, 83, 0.5);
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.45s forwards;
+            opacity: 0;
+        }
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: all 0.35s var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: #1a1a1a;
+            box-shadow: 0 8px 35px rgba(212, 168, 83, 0.35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 45px rgba(212, 168, 83, 0.5);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            backdrop-filter: blur(10px);
+        }
+        .btn-outline:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.08);
+        }
+        .btn-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple 0.7s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ SCROLL INDICATOR ============ */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: fadeInUp 1s ease 0.7s forwards;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .scroll-mouse {
+            width: 26px;
+            height: 42px;
+            border: 2px solid #ffffff40;
+            border-radius: 20px;
+            position: relative;
+        }
+        .scroll-wheel {
+            width: 4px;
+            height: 10px;
+            background: #f0d078;
+            border-radius: 4px;
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollWheel 2s ease-in-out infinite;
+        }
+        @keyframes scrollWheel {
+            0% {
+                top: 8px;
+                opacity: 1;
+            }
+            50% {
+                top: 20px;
+                opacity: 0.3;
+            }
+            100% {
+                top: 8px;
+                opacity: 1;
+            }
+        }
+        .scroll-arrows span {
+            display: block;
+            width: 8px;
+            height: 8px;
+            border-right: 2px solid #ffffff40;
+            border-bottom: 2px solid #ffffff40;
+            transform: rotate(45deg);
+            animation: arrowBounce 1.5s infinite;
+        }
+        .scroll-arrows span:nth-child(2) {
+            animation-delay: 0.2s;
+            margin-top: -2px;
+        }
+        @keyframes arrowBounce {
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ============ ABOUT ============ */
+        #about .section-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .about-hexagon {
+            width: 340px;
+            height: 380px;
+            background: var(--bg-card);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--border);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: hexFloat 6s ease-in-out infinite;
+            box-shadow: var(--glow-gold);
+        }
+        @keyframes hexFloat {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-20px) rotate(2deg);
+            }
+            66% {
+                transform: translateY(10px) rotate(-1deg);
+            }
+        }
+        .about-hexagon .hex-content {
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .about-hexagon .hex-sub {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            -webkit-text-fill-color: initial;
+            letter-spacing: 3px;
+        }
+        .about-text h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+        .about-text h2 .gold {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .about-text p {
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        .about-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+        .stat-label {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* ============ SERVICES ============ */
+        #services {
+            text-align: center;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+        .section-title .gold {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-desc {
+            color: var(--text-dim);
+            max-width: 550px;
+            margin: 0 auto 50px;
+            font-size: 1.05rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .service-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px 28px;
+            text-align: left;
+            transition: all 0.4s var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+            transform-style: preserve-3d;
+            perspective: 800px;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold-gradient);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .service-card:hover {
+            transform: translateY(-12px);
+            border-color: #d4a85340;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), var(--glow-gold);
+        }
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: var(--radius-sm);
+            background: rgba(212, 168, 83, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            transition: all 0.4s;
+        }
+        .service-card:hover .service-icon {
+            background: rgba(212, 168, 83, 0.2);
+            box-shadow: 0 0 35px rgba(212, 168, 83, 0.2);
+        }
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .service-card p {
+            color: var(--text-dim);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+        .service-card .card-glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #d4a85320, transparent);
+            top: -40px;
+            right: -60px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .service-card:hover .card-glow {
+            opacity: 1;
+        }
+
+        /* ============ PARALLAX STRIP ============ */
+        .parallax-strip {
+            position: relative;
+            padding: 70px 20px;
+            text-align: center;
+            background: var(--bg-card);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .parallax-strip .strip-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, #d4a85315, transparent 70%);
+            pointer-events: none;
+        }
+        .strip-content {
+            position: relative;
+            z-index: 1;
+        }
+        .strip-content h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .strip-content p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        /* ============ CONTACT ============ */
+        #contact .section-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .contact-form-wrapper {
+            background: var(--bg-card);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px;
+            transition: all 0.4s;
+        }
+        .contact-form-wrapper:hover {
+            border-color: #d4a85330;
+            box-shadow: var(--glow-gold);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+            resize: vertical;
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #d4a853;
+            box-shadow: 0 0 0 4px rgba(212, 168, 83, 0.08);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .form-group textarea {
+            min-height: 130px;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .contact-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.35s;
+            cursor: default;
+        }
+        .contact-card:hover {
+            border-color: #d4a85340;
+            transform: translateX(6px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+        .contact-card .cc-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(212, 168, 83, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .contact-card .cc-info strong {
+            display: block;
+            font-size: 0.95rem;
+        }
+        .contact-card .cc-info span {
+            color: var(--text-dim);
+            font-size: 0.82rem;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            position: relative;
+            z-index: 1;
+        }
+        footer .gold {
+            color: #d4a853;
+        }
+
+        /* ============ REVEAL ON SCROLL ============ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s var(--transition);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 900px) {
+            nav {
+                padding: 8px 6px;
+                gap: 2px;
+                border-radius: 40px;
+                top: 10px;
+            }
+            nav a {
+                padding: 8px 13px;
+                font-size: 0.78rem;
+                letter-spacing: 0;
+            }
+            .nav-logo {
+                font-size: 0.85rem;
+                padding: 8px 10px;
+                margin-right: 0;
+            }
+            #about .section-inner,
+            #contact .section-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .about-hexagon {
+                width: 240px;
+                height: 270px;
+            }
+            .about-hexagon .hex-content {
+                font-size: 2.5rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+                margin: 0 auto;
+            }
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            .cursor-dot,
+            .cursor-ring {
+                display: none;
+            }
+            .orb {
+                opacity: 0.2;
+            }
+        }
+        @media (max-width: 500px) {
+            nav {
+                gap: 0;
+                padding: 6px 4px;
+                border-radius: 30px;
+                top: 6px;
+            }
+            nav a {
+                padding: 7px 10px;
+                font-size: 0.7rem;
+            }
+            .nav-logo {
+                font-size: 0.7rem;
+                padding: 7px 8px;
+            }
+            .hero-title {
+                font-size: 1.7rem;
+            }
+            .btn {
+                padding: 12px 22px;
+                font-size: 0.9rem;
+            }
+            .section {
+                padding: 60px 14px;
+            }
+            .contact-form-wrapper {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="loader-logo">Jahongir Baxt Plyus</div>
+        <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+    </div>
+
+    <!-- ORBS -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- PARTICLES CANVAS -->
+    <canvas id="particles"></canvas>
+
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <span class="nav-logo">JBP</span>
+        <a href="#hero" class="active">Bosh sahifa</a>
+        <a href="#about">Biz haqimizda</a>
+        <a href="#services">Xizmatlar</a>
+        <a href="#contact">Aloqa</a>
+    </nav>
+
+    <!-- MAIN -->
+    <main>
+        <!-- HERO -->
+        <section class="section" id="hero">
+            <div class="section-inner" style="text-align:center;">
+                <div class="hero-badge">
+                    <span class="dot"></span> O'zbekiston bo'ylab xizmat ko'rsatamiz
+                </div>
+                <h1 class="hero-title">
+                    Biznesingizni<br>
+                    <span class="gold glow-text">yangi cho'qqilarga</span><br>
+                    olib chiqamiz
+                </h1>
+                <p class="hero-subtitle">
+                    "Jahongir Baxt Plyus" MChJ — 10 yildan ortiq tajribaga ega ishonchli biznes hamkoringiz.
+                    Zamonaviy yondashuv va professional xizmat.
+                </p>
+                <div class="hero-btns">
+                    <a href="#contact" class="btn btn-primary">Bog'lanish</a>
+                    <a href="#services" class="btn btn-outline">Xizmatlarimiz →</a>
+                </div>
+                <div class="scroll-indicator" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+                    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+                    <div class="scroll-arrows"><span></span><span></span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="section-inner">
+                <div class="about-visual reveal">
+                    <div class="about-hexagon">
+                        <div>
+                            <div class="hex-content">JBP</div>
+                            <div class="hex-sub">MChJ</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text reveal reveal-delay-1">
+                    <h2>Biz <span class="gold">kimmiz?</span></h2>
+                    <p>
+                        "Jahongir Baxt Plyus" MChJ — O'zbekiston bozorida o'z o'rniga ega,
+                        ko'p yillik tajribaga asoslangan kompaniya. Biz mijozlarimizga eng yuqori
+                        sifatli xizmat ko'rsatish, ishonchli hamkorlik va innovatsion yechimlarni
+                        taklif etamiz.
+                    </p>
+                    <p>
+                        Har bir loyihaga individual yondashamiz. Sizning muvaffaqiyatingiz —
+                        bizning ustuvor maqsadimiz.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="12">0</span>
+                            <span class="stat-label">Yillik tajriba</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="350">0</span>
+                            <span class="stat-label">Mamnun mijoz</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="50">0</span>
+                            <span class="stat-label">Hamkorlar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="section" id="services">
+            <div class="section-inner">
+                <h2 class="section-title reveal">Bizning <span class="gold">xizmatlar</span></h2>
+                <p class="section-desc reveal reveal-delay-1">
+                    Sizning ehtiyojlaringiz uchun keng ko'lamli professional xizmatlar
+                </p>
+                <div class="services-grid">
+                    <div class="service-card reveal reveal-delay-1">
+                        <div class="card-glow"></div>
+                        <div class="service-icon">📊</div>
+                        <h3>Biznes konsalting</h3>
+                        <p>Strategik rejalashtirish, bozor tahlili va biznes jarayonlarini optimallashtirish.</p>
+                    </div>
+                    <div class="service-card reveal reveal-delay-2">
+                        <div class="card-glow"></div>
+                        <div class="service-icon">🤝</div>
+                        <h3>Hamkorlik aloqalari</h3>
+                        <p>Mahalliy va xalqaro darajada ishonchli hamkorlik aloqalarini o'rnatish.</p>
+                    </div>
+                    <div class="service-card reveal reveal-delay-3">
+                        <div class="card-glow"></div>
+                        <div class="service-icon">🚀</div>
+                        <h3>Logistika yechimlari</h3>
+                        <p>Tezkor va ishonchli logistika xizmatlari, yuk tashish va yetkazib berish.</p>
+                    </div>
+                    <div class="service-card reveal reveal-delay-4">
+                        <div class="card-glow"></div>
+                        <div class="service-icon">💡</div>
+                        <h3>Innovatsion loyihalar</h3>
+                        <p>Zamonaviy texnologiyalar asosida innovatsion loyihalarni ishlab chiqish va joriy etish.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PARALLAX STRIP -->
+        <div class="parallax-strip reveal">
+            <div class="strip-bg"></div>
+            <div class="strip-content">
+                <h3>350+ mamnun mijozlar safiga qo'shiling</h3>
+                <p>Biz bilan ishlash — sifat va ishonchlilik kafolati</p>
+            </div>
+        </div>
+
+        <!-- CONTACT -->
+        <section class="section" id="contact">
+            <div class="section-inner">
+                <div class="contact-form-wrapper reveal">
+                    <h2 style="font-size:1.8rem;font-weight:700;margin-bottom:8px;">Bog'lanish</h2>
+                    <p style="color:var(--text-dim);margin-bottom:25px;">Xabar qoldiring, tez orada aloqaga chiqamiz</p>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>Ismingiz</label>
+                            <input type="text" placeholder="Ismingizni kiriting" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefon raqamingiz</label>
+                            <input type="tel" placeholder="+998 XX XXX XX XX" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Xabar</label>
+                            <textarea placeholder="Xabaringizni yozing..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+                            Jo'natish ✨
+                        </button>
+                    </form>
+                </div>
+                <div class="contact-info reveal reveal-delay-1">
+                    <div class="contact-card">
+                        <div class="cc-icon">📍</div>
+                        <div class="cc-info">
+                            <strong>Manzil</strong>
+                            <span>Toshkent shahri, O'zbekiston</span>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="cc-icon">📞</div>
+                        <div class="cc-info">
+                            <strong>Telefon</strong>
+                            <span>+998 90 123 45 67</span>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="cc-icon">✉️</div>
+                        <div class="cc-info">
+                            <strong>Email</strong>
+                            <span>info@jahongirbaxtplyus.uz</span>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="cc-icon">🕐</div>
+                        <div class="cc-info">
+                            <strong>Ish vaqti</strong>
+                            <span>Dushanba — Shanba, 9:00–18:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 <span class="gold">"Jahongir Baxt Plyus" MChJ</span>. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script>
+        // ============ LOADER ============
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1600);
+        });
+
+        // ============ CUSTOM CURSOR ============
+        const dot = document.getElementById('cursorDot');
+        const ring = document.getElementById('cursorRing');
+        let mouseX = 0,
+            mouseY = 0;
+        let ringX = 0,
+            ringY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            dot.style.left = mouseX - 4 + 'px';
+            dot.style.top = mouseY - 4 + 'px';
+        });
+
+        function animateRing() {
+            ringX += (mouseX - ringX) * 0.12;
+            ringY += (mouseY - ringY) * 0.12;
+            ring.style.left = ringX - 18 + 'px';
+            ring.style.top = ringY - 18 + 'px';
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        // Hover effect on interactive elements
+        document.querySelectorAll('a, button, .btn, .service-card, .contact-card, input, textarea').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                ring.style.transform = 'scale(1.8)';
+                ring.style.borderColor = '#f0d07888';
+                ring.style.borderWidth = '1.5px';
+            });
+            el.addEventListener('mouseleave', () => {
+                ring.style.transform = 'scale(1)';
+                ring.style.borderColor = '#d4a85388';
+                ring.style.borderWidth = '2px';
+            });
+        });
+
+        // ============ PARTICLES ============
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const maxParticles = 70;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * canvas.height;
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = -10;
+                this.size = Math.random() * 2.2 + 0.6;
+                this.speedY = Math.random() * 0.35 + 0.15;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.6 + 0.2;
+                this.hue = Math.random() < 0.3 ? 40 : 260; // gold or purple
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.02) * 0.2;
+                if (this.y > canvas.height + 10) {
+                    this.reset();
+                }
+                if (this.x < -10) this.x = canvas.width + 10;
+                if (this.x > canvas.width + 10) this.x = -10;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${this.hue}, 80%, 65%, ${this.opacity})`;
+                ctx.fill();
+                // glow
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${this.hue}, 80%, 65%, ${this.opacity * 0.1})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < maxParticles; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            // Connect nearby particles
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 110) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(212,168,83,${0.06 * (1 - dist / 110)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ============ NAV SCROLL ============
+        const navbar = document.getElementById('navbar');
+        const navLinks = navbar.querySelectorAll('a');
+        const sections = document.querySelectorAll('section[id]');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            let current = '';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 150;
+                if (window.scrollY >= top) {
+                    current = sec.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ============ REVEAL ON SCROLL ============
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = { threshold: 0.2, rootMargin: '0px 0px -40px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        revealElements.forEach(el => observer.observe(el));
+
+        // ============ COUNTER ANIMATION ============
+        const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = +el.getAttribute('data-target');
+                    const duration = 2000;
+                    const start = 0;
+                    const startTime = performance.now();
+
+                    function updateCounter(now) {
+                        const elapsed = now - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+                        el.textContent = Math.floor(eased * target);
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            el.textContent = target + '+';
+                        }
+                    }
+                    requestAnimationFrame(updateCounter);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        statNumbers.forEach(el => counterObserver.observe(el));
+
+        // ============ RIPPLE EFFECT ON BUTTONS ============
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.className = 'btn-ripple';
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = e.clientX - rect.left - size / 2 + 'px';
+                ripple.style.top = e.clientY - rect.top - size / 2 + 'px';
+                this.appendChild(ripple);
+                ripple.addEventListener('animationend', () => ripple.remove());
+            });
+        });
+
+        // ============ FORM SUBMIT ============
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+            btn.textContent = 'Jo\'natildi! ✓';
+            btn.style.background = 'linear-gradient(135deg, #00b894, #00cec9)';
+            btn.style.boxShadow = '0 8px 35px rgba(0,206,201,0.4)';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+                btn.style.boxShadow = '';
+                this.reset();
+            }, 2500);
+        });
+
+        // ============ 3D TILT FOR SERVICE CARDS ============
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / centerY * -8;
+                const rotateY = (x - centerX) / centerX * 8;
+                card.style.transform =
+                    `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-12px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+
+        // ============ SMOOTH SCROLL FOR NAV ============
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ============ PARALLAX ON ORBS ============
+        window.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 30;
+            const y = (e.clientY / window.innerHeight - 0.5) * 30;
+            document.querySelectorAll('.orb').forEach((orb, i) => {
+                const factor = (i + 1) * 1.2;
+                orb.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
+            });
+        });
+
+        console.log('%c✨ "Jahongir Baxt Plyus" MChJ %c— Sayt muvaffaqiyatli yuklandi!',
+            'color:#f0d078;font-size:1.3rem;font-weight:bold;',
+            'color:#9898b0;');
+        console.log('%c🚀 GitHub Pages uchun tayyor. Barcha animatsiyalar ishlamoqda.',
+            'color:#00cec9;font-size:0.9rem;');
+    </script>
+</body>
+</html>
